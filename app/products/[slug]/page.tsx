@@ -4,6 +4,8 @@ import { products, getProductBySlug } from '../../lib/products';
 import AddToCart from '../../components/AddToCart';
 import TransitionLink from '../../components/TransitionLink';
 
+const SITE_URL = 'https://grabfabs.in';
+
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
@@ -12,9 +14,35 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) return {};
+  const url = `${SITE_URL}/products/${slug}`;
   return {
-    title: `${product.name} — Grabfabs`,
+    title: `${product.name} — Feel Good Food | Grabfabs`,
     description: product.description,
+    keywords: [
+      product.name,
+      'healthy snacks India',
+      'buy healthy food online India',
+      'clean food Kolkata',
+      `${product.name.toLowerCase()} India`,
+      'Grabfabs',
+      'feel good food',
+    ],
+    alternates: { canonical: url },
+    openGraph: {
+      title: `${product.name} — Grabfabs`,
+      description: product.description,
+      url,
+      siteName: 'Grabfabs',
+      images: [{ url: `${SITE_URL}/og.jpg`, width: 1200, height: 630, alt: product.name }],
+      type: 'website',
+      locale: 'en_IN',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${product.name} — Grabfabs`,
+      description: product.description,
+      images: [`${SITE_URL}/og.jpg`],
+    },
   };
 }
 
@@ -27,12 +55,49 @@ export default async function ProductDetailPage({
   const product = getProductBySlug(slug);
   if (!product) notFound();
 
+  const productUrl = `${SITE_URL}/products/${slug}`;
+
+  const pageJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Products", item: `${SITE_URL}/products` },
+          { "@type": "ListItem", position: 3, name: product.name, item: productUrl },
+        ],
+      },
+      {
+        "@type": "Product",
+        "@id": `${productUrl}/#product`,
+        name: product.name,
+        description: product.description,
+        url: productUrl,
+        brand: { "@type": "Brand", name: "Grabfabs" },
+        offers: product.pricing.map((sku) => ({
+          "@type": "Offer",
+          name: sku.label,
+          price: sku.price,
+          priceCurrency: "INR",
+          availability: "https://schema.org/InStock",
+          url: productUrl,
+          seller: { "@type": "Organization", name: "Grabfabs", url: SITE_URL },
+        })),
+      },
+    ],
+  };
+
   const currentIndex = products.findIndex((p) => p.slug === slug);
   const nextProduct = products[(currentIndex + 1) % products.length];
   const prevProduct = products[(currentIndex - 1 + products.length) % products.length];
 
   return (
     <main className="bg-cream min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }}
+      />
       {/* ── Full-bleed hero image ─────────────────────────── */}
       <div className="relative h-[85vh] overflow-hidden">
         <Image

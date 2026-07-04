@@ -4,39 +4,72 @@ import { products } from '../lib/products';
 import QuickAdd from '../components/QuickAdd';
 import TransitionLink from '../components/TransitionLink';
 
+const SITE_URL = 'https://grabfabs.in';
+
 export const metadata: Metadata = {
   title: 'Shop Feel Good Foods',
   description:
     'Shop Grabfabs\'s full range of Feel Good foods — premium muesli, natural peanut butter, no-bake energy bites, gluten-free bread, and roasted makhana. Clean ingredients, zero compromise.',
   keywords: [
     'buy muesli India',
+    'buy healthy snacks Kolkata',
     'natural peanut butter buy online',
     'energy bites buy India',
     'gluten-free bread online India',
     'makhana snacks online',
     'healthy snack shop India',
+    'healthy snack shop Kolkata',
     'Grabfabs products',
     'clean food India',
     'no junk snacks India',
+    'healthy food West Bengal',
   ],
-  alternates: { canonical: 'https://grabfabs.vercel.app/products' },
+  alternates: { canonical: `${SITE_URL}/products` },
   openGraph: {
     title: 'Shop Feel Good Foods – Grabfabs',
     description: 'Premium muesli, natural peanut butter, energy bites, gluten-free bread and makhana. Clean ingredients — no junk.',
-    url: 'https://grabfabs.vercel.app/products',
-    images: [{ url: 'https://grabfabs.vercel.app/og.jpg', width: 1200, height: 630, alt: 'Grabfabs Products' }],
+    url: `${SITE_URL}/products`,
+    images: [{ url: `${SITE_URL}/og.jpg`, width: 1200, height: 630, alt: 'Grabfabs Products' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Shop Feel Good Foods – Grabfabs',
     description: 'Clean muesli, peanut butter, energy bites, gluten-free bread and makhana. No junk.',
-    images: ['https://grabfabs.vercel.app/og.jpg'],
+    images: [`${SITE_URL}/og.jpg`],
   },
+};
+
+const pageJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Products", item: `${SITE_URL}/products` },
+      ],
+    },
+    {
+      "@type": "ItemList",
+      name: "Grabfabs Products",
+      url: `${SITE_URL}/products`,
+      itemListElement: products.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: p.name,
+        url: `${SITE_URL}/products/${p.slug}`,
+      })),
+    },
+  ],
 };
 
 export default function ProductsPage() {
   return (
     <main className="bg-cream min-h-screen">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }}
+      />
 
       {/* Page hero */}
       <section className="pt-36 pb-16 px-6 md:px-12 max-w-7xl mx-auto">
