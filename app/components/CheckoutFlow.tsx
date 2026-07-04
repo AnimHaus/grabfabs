@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Script from 'next/script';
 import { useState } from 'react';
 import { useCart } from '@/app/lib/cartContext';
 import { api, type OrderResponse } from '@/app/lib/api';
@@ -69,11 +70,55 @@ export default function CheckoutFlow() {
         guest_email: form.email,
       });
 
+      // Create Razorpay order and open checkout
+      const rzData = await api.createRazorpayOrder(order.id);
+
+      await new Promise<void>((resolve, reject) => {
+        const rzp = new (window as unknown as { Razorpay: new (opts: object) => { open(): void } }).Razorpay({
+          key: rzData.key_id,
+          amount: rzData.amount,
+          currency: rzData.currency,
+          order_id: rzData.razorpay_order_id,
+          name: 'Grabfabs',
+          description: 'Feel Good, On the Go Foods',
+          prefill: {
+            name: `${form.firstName} ${form.lastName}`.trim(),
+            email: form.email,
+            contact: form.phone,
+          },
+          theme: { color: '#2D6A4F' },
+          handler: async (response: {
+            razorpay_order_id: string;
+            razorpay_payment_id: string;
+            razorpay_signature: string;
+          }) => {
+            try {
+              await api.verifyPayment(order.id, {
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+              });
+              resolve();
+            } catch (e) {
+              reject(e);
+            }
+          },
+          modal: {
+            ondismiss: () => reject(new Error('Payment cancelled')),
+          },
+        });
+        rzp.open();
+      });
+
       setPlacedOrder(order);
       clearCart();
       setStep('success');
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Failed to place order. Please try again.');
+      if (err instanceof Error && err.message === 'Payment cancelled') {
+        setError('Payment was cancelled. You can try again.');
+      } else {
+        setError(err instanceof Error ? err.message : 'Failed to place order. Please try again.');
+      }
     } finally {
       setLoading(false);
     }
@@ -94,7 +139,7 @@ export default function CheckoutFlow() {
             ORDER PLACED!
           </h2>
           <p className="text-dark/60 leading-relaxed mb-2" style={{ fontFamily: 'var(--font-dm-sans)' }}>
-            Thanks for your order. We'll collect payment on delivery.
+            Payment received. Your order is confirmed!
           </p>
           {placedOrder && (
             <p className="text-dark/40 text-sm mb-8" style={{ fontFamily: 'var(--font-dm-sans)' }}>
@@ -115,6 +160,7 @@ export default function CheckoutFlow() {
 
   return (
     <>
+      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
       {/* Steps */}
       <div className="flex items-center gap-3 mb-12">
         {['Details', 'Confirm'].map((s, i) => {
@@ -188,7 +234,10 @@ export default function CheckoutFlow() {
               </div>
               <div className="bg-green/5 border border-green/15 rounded-2xl p-6 flex flex-col gap-3">
                 <p className="text-xs tracking-widest uppercase font-bold text-green" style={{ fontFamily: 'var(--font-syne)' }}>Payment Method</p>
-                <p className="text-dark text-sm" style={{ fontFamily: 'var(--font-dm-sans)' }}>Cash on Delivery (COD)</p>
+                <div className="flex items-center gap-3">
+                  <img src="https://razorpay.com/favicon.png" alt="Razorpay" className="w-5 h-5" />
+                  <p className="text-dark text-sm" style={{ fontFamily: 'var(--font-dm-sans)' }}>Razorpay — UPI, Cards, Net Banking &amp; more</p>
+                </div>
               </div>
               {error && <p className="text-red-600 text-sm" style={{ fontFamily: 'var(--font-dm-sans)' }}>{error}</p>}
               <button
@@ -197,7 +246,7 @@ export default function CheckoutFlow() {
                 className="w-full bg-amber text-cream cursor-pointer font-heading font-bold tracking-widest uppercase text-sm px-8 py-4 rounded-full hover:opacity-90 transition-opacity disabled:opacity-60"
                 style={{ fontFamily: 'var(--font-syne)' }}
               >
-                {loading ? 'Placing Order…' : 'Place Order ✓'}
+                {loading ? 'Opening Payment…' : 'Pay Now ✓'}
               </button>
               <button onClick={() => setStep('details')} className="w-full text-center cursor-pointer text-dark/50 text-sm tracking-widest uppercase hover:text-green transition-colors" style={{ fontFamily: 'var(--font-syne)' }}>
                 ← Back to Details

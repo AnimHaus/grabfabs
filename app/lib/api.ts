@@ -53,11 +53,35 @@ export type OrderResponse = {
   payment_status: string;
 };
 
+export type RazorpayOrderResponse = {
+  razorpay_order_id: string;
+  amount: number;
+  currency: string;
+  key_id: string;
+};
+
+export type VerifyPaymentPayload = {
+  razorpay_order_id: string;
+  razorpay_payment_id: string;
+  razorpay_signature: string;
+};
+
 export const api = {
   getProduct: (slug: string) => apiFetch<BackendProduct>(`/products/${slug}`),
 
   createOrder: (payload: CreateOrderPayload) =>
     apiFetch<OrderResponse>('/orders/', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  createRazorpayOrder: (orderId: string) =>
+    apiFetch<RazorpayOrderResponse>(`/orders/${orderId}/razorpay-order`, {
+      method: 'POST',
+    }),
+
+  verifyPayment: (orderId: string, payload: VerifyPaymentPayload) =>
+    apiFetch<OrderResponse>(`/orders/${orderId}/verify-payment`, {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
