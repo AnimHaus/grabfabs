@@ -113,52 +113,52 @@ function FeaturedCard({ product }: { product: (typeof products)[0] }) {
   const ref = useReveal();
   return (
     <div ref={ref} className="reveal md:col-span-2">
-      <div
-        className="group relative rounded-3xl overflow-hidden cursor-pointer"
-        style={{ minHeight: '520px' }}
-      >
-        {/* Full-bleed image */}
-        <TransitionLink href={`/products/${product.slug}`} className="block absolute inset-0">
-          <Image
-            src={product.heroImage.split('?')[0]}
-            alt={product.name}
-            fill
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
-            sizes="(min-width: 1024px) 66vw, 100vw"
-          />
-        </TransitionLink>
-        {/* Gradient overlay */}
+      <TransitionLink href={`/products/${product.slug}`} className="block absolute inset-0">
         <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: `linear-gradient(to top, ${product.color}f0 0%, ${product.color}99 40%, transparent 75%)`,
-          }}
-        />
-        {/* Content */}
-        <div className="absolute inset-0 flex flex-col justify-end p-8 md:p-12">
-          <span
-            className="inline-block self-start text-[10px] tracking-[0.3em] uppercase font-black px-3 py-1.5 rounded-full mb-5"
-            style={{ fontFamily: 'var(--font-syne)', background: product.accent, color: '#fafaf7' }}
-          >
-            {product.tagline}
-          </span>
-          <TransitionLink href={`/products/${product.slug}`} className="block">
-            <h3
-              className="text-cream leading-[0.9] mb-3 hover:opacity-80 transition-opacity"
-              style={{ fontFamily: 'var(--font-anton)', fontSize: 'clamp(2.4rem, 5vw, 4rem)' }}
-            >
-              {product.name}
-            </h3>
-          </TransitionLink>
-          <p
-            className="text-cream/70 text-sm leading-relaxed max-w-md mb-5"
-            style={{ fontFamily: 'var(--font-dm-sans)' }}
-          >
-            {product.description}
-          </p>
-          <QuickAdd product={product} />
+          className="group relative rounded-3xl overflow-hidden cursor-pointer"
+          style={{ minHeight: '520px' }}
+        >
+          {/* Full-bleed image */}
+            <Image
+              src={product.heroImage.split('?')[0]}
+              alt={product.name}
+              fill
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
+              sizes="(min-width: 1024px) 66vw, 100vw"
+            />
+          {/* Gradient overlay */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background: `linear-gradient(to top, ${product.color}f0 0%, ${product.color}99 40%, transparent 75%)`,
+            }}
+            />
+          {/* Content */}
+          <div className="absolute inset-0 flex flex-col justify-end p-8 md:p-12">
+            <span
+              className="inline-block self-start text-[10px] tracking-[0.3em] uppercase font-black px-3 py-1.5 rounded-full mb-5"
+              style={{ fontFamily: 'var(--font-syne)', background: product.accent, color: '#fafaf7' }}
+              >
+              {product.tagline}
+            </span>
+            <TransitionLink href={`/products/${product.slug}`} className="block">
+              <h3
+                className="text-cream leading-[0.9] mb-3 hover:opacity-80 transition-opacity"
+                style={{ fontFamily: 'var(--font-anton)', fontSize: 'clamp(2.4rem, 5vw, 4rem)' }}
+                >
+                {product.name}
+              </h3>
+            </TransitionLink>
+            <p
+              className="text-cream/70 text-sm leading-relaxed max-w-md mb-5"
+              style={{ fontFamily: 'var(--font-dm-sans)' }}
+              >
+              {product.description}
+            </p>
+            <QuickAdd product={product} />
+          </div>
         </div>
-      </div>
+      </TransitionLink>
     </div>
   );
 }
