@@ -161,3 +161,29 @@ export const products: Product[] = [
 export function getProductBySlug(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);
 }
+
+/**
+ * Fetch live product images from the backend and overlay them onto the
+ * static product list.  Falls back to the static data if the API is
+ * unreachable so the page never breaks.
+ */
+export async function fetchProductsWithImages(): Promise<Product[]> {
+  try {
+    const { api } = await import('./api');
+    const apiProducts = await api.listProducts();
+    const imageMap = new Map(
+      apiProducts.map((p) => [p.slug, { image: p.image, heroImage: p.hero_image }])
+    );
+    return products.map((p) => {
+      const imgs = imageMap.get(p.slug);
+      if (!imgs) return p;
+      return {
+        ...p,
+        image: imgs.image || p.image,
+        heroImage: imgs.heroImage || p.heroImage,
+      };
+    });
+  } catch {
+    return products;
+  }
+}

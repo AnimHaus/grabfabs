@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
-import { products, getProductBySlug } from '../../lib/products';
+import { products, getProductBySlug, fetchProductsWithImages } from '../../lib/products';
 import AddToCart from '../../components/AddToCart';
 import TransitionLink from '../../components/TransitionLink';
 
@@ -52,8 +52,13 @@ export default async function ProductDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const productList = await fetchProductsWithImages();
+  const product = productList.find((p) => p.slug === slug) ?? getProductBySlug(slug);
   if (!product) notFound();
+
+  const currentIndex = productList.findIndex((p) => p.slug === slug);
+  const nextProduct = productList[(currentIndex + 1) % productList.length];
+  const prevProduct = productList[(currentIndex - 1 + productList.length) % productList.length];
 
   const productUrl = `${SITE_URL}/products/${slug}`;
 
@@ -87,10 +92,6 @@ export default async function ProductDetailPage({
       },
     ],
   };
-
-  const currentIndex = products.findIndex((p) => p.slug === slug);
-  const nextProduct = products[(currentIndex + 1) % products.length];
-  const prevProduct = products[(currentIndex - 1 + products.length) % products.length];
 
   return (
     <main className="bg-cream min-h-screen">

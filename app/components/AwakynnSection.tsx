@@ -65,7 +65,7 @@ export default function AwakynnSection() {
         className="absolute inset-0 scale-110"
       >
         <Image
-          src="https://pub-9f1519d31cf2482ba68512fc7582919d.r2.dev/awakynn_teaser.jpeg"
+          src="https://cdn.grabfabs.com/cdn-cgi/image/format=avif/awakynn_teaser.jpeg"
           alt="Yoga and wellness"
           fill
           className="object-cover"

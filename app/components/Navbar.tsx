@@ -25,7 +25,7 @@ export default function Navbar() {
         {/* Logo */}
         <TransitionLink href="/" className="flex items-center group">
           <Image
-            src="https://pub-9f1519d31cf2482ba68512fc7582919d.r2.dev/logo.png"
+            src="https://cdn.grabfabs.com/logo.png"
             alt="Grabfabs"
             width={160}
             height={56}

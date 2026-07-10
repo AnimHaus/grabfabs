@@ -221,16 +221,16 @@ function ProductCard({ product, index, wide, tall }: { product: (typeof products
 }
 
 
-export default function ProductsSection() {
+export default function ProductsSection({ products: productsProp }: { products?: Product[] }) {
   const subRef = useReveal('reveal-delay-2');
 
-  const [featured, ...rest] = products;
+  const [featured, ...rest] = productsProp ?? products;
 
   return (
     <section id="products" className="py-28 md:py-36 bg-cream relative overflow-hidden">
       {/* Sticker — muesli, flips in from top-right on X axis */}
       <ScrollFlipSticker
-        src="https://pub-9f1519d31cf2482ba68512fc7582919d.r2.dev/sticker_museli.png"
+        src="https://cdn.grabfabs.com/sticker_museli.png"
         alt="museli sticker"
         size={240}
         position={{ top: '8%', right: '7.5rem' }}

@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'pub-9f1519d31cf2482ba68512fc7582919d.r2.dev',
       },
+      {
+        protocol: 'https',
+        hostname: 'cdn.grabfabs.com',
+      },
     ],
   },
   async headers() {

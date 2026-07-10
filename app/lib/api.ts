@@ -20,6 +20,8 @@ export type BackendProduct = {
   slug: string;
   name: string;
   pricing: { label: string; price: number }[];
+  image: string;
+  hero_image: string;
 };
 
 export type CreateOrderPayload = {
@@ -68,6 +70,8 @@ export type VerifyPaymentPayload = {
 
 export const api = {
   getProduct: (slug: string) => apiFetch<BackendProduct>(`/products/${slug}`),
+
+  listProducts: () => apiFetch<BackendProduct[]>('/products/?active_only=true'),
 
   createOrder: (payload: CreateOrderPayload) =>
     apiFetch<OrderResponse>('/orders/', {

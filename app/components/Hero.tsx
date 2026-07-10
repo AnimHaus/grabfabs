@@ -122,7 +122,7 @@ export default function Hero() {
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           >
             <Image
-              src="https://pub-9f1519d31cf2482ba68512fc7582919d.r2.dev/makhana.webp"
+              src="https://cdn.grabfabs.com/makhana.webp"
               alt="Makhana"
               fill
               priority

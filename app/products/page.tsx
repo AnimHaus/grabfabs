@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { products } from '../lib/products';
+import { products, fetchProductsWithImages } from '../lib/products';
 import QuickAdd from '../components/QuickAdd';
 import TransitionLink from '../components/TransitionLink';
 
@@ -63,7 +63,8 @@ const pageJsonLd = {
   ],
 };
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
+  const productList = await fetchProductsWithImages();
   return (
     <main className="bg-cream min-h-screen">
       <script
@@ -93,7 +94,7 @@ export default function ProductsPage() {
       </section>
 
       <div className="divide-y divide-green/10">
-        {products.map((product, i) => {
+        {productList.map((product, i) => {
           const isEven = i % 2 === 0;
           return (
             <div
