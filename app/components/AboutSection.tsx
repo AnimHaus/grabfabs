@@ -213,7 +213,7 @@ export default function AboutSection() {
                   </div>
                   <h3
                     className="font-heading font-black text-cream group-hover:text-green text-base mb-2 transition-colors"
-                    style={{ fontFamily: 'var(--font-syne)' }}
+                    style={{ fontFamily: 'var(--font-syne)', fontWeight: 700 }}
                   >
                     {h.role}
                   </h3>

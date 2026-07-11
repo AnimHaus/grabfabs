@@ -41,7 +41,7 @@ export default function ScrollFlipSticker({
   // peel-amount: 1 = fully peeled off (flap visible, sticker invisible)
   //              0 = fully stuck flat
   const rawPeel = useTransform(scrollYProgress, [0, 1], [0.95, 0]);
-  const peel    = useSpring(rawPeel, { stiffness: 48, damping: 16 });
+  const peel    = useSpring(rawPeel, { stiffness: 90, damping: 18 });
 
   // Push the CSS variable directly onto the sticker container on every frame
   useEffect(() => {

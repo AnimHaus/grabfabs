@@ -7,6 +7,8 @@ import Footer from "./components/Footer";
 import { CartProvider } from "./lib/cartContext";
 import PageTransitionProvider from "./components/PageTransitionProvider";
 import ConsoleLogger from "./components/ConsoleLogger";
+import ProductStoreInitializer from "./components/ProductStoreInitializer";
+import { fetchProductsWithImages } from "./lib/products";
 
 const anton = Anton({
   variable: "--font-anton",
@@ -224,11 +226,12 @@ const jsonLd = {
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const initialProducts = await fetchProductsWithImages();
   return (
     <html
       lang="en"
@@ -245,6 +248,7 @@ export default function RootLayout({
         <ConsoleLogger />
           <CartProvider>
             <PageTransitionProvider>
+              <ProductStoreInitializer products={initialProducts} />
               <Navbar />
               {children}
               <Footer />

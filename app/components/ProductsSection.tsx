@@ -1,11 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCartShopping, faPlus, faMinus, faCheck } from '@fortawesome/free-solid-svg-icons';
 import TransitionLink from './TransitionLink';
 import { products } from '../lib/products';
+import { useProductStore } from '../lib/productStore';
 import { useCart } from '../lib/cartContext';
 import useReveal from './useReveal';
 import WordReveal from './WordReveal';
@@ -14,9 +15,16 @@ import type { Product, Sku } from '../lib/products';
 
 function QuickAdd({ product, light = false }: { product: Product; light?: boolean }) {
   const { addItem } = useCart();
-  const [selectedSku, setSelectedSku] = useState<Sku>(product.pricing[0]);
+  const [selectedSku, setSelectedSku] = useState<Sku | null>(product.pricing[0] ?? null);
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
+
+  // Sync selectedSku when pricing loads from the store after mount
+  useEffect(() => {
+    if (product.pricing.length && !selectedSku) {
+      setSelectedSku(product.pricing[0]);
+    }
+  }, [product.pricing, selectedSku]);
 
   function stop(e: React.MouseEvent) {
     e.preventDefault();
@@ -25,6 +33,7 @@ function QuickAdd({ product, light = false }: { product: Product; light?: boolea
 
   function handleAdd(e: React.MouseEvent) {
     stop(e);
+    if (!selectedSku) return;
     addItem(product, selectedSku, qty);
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
@@ -43,7 +52,7 @@ function QuickAdd({ product, light = false }: { product: Product; light?: boolea
               key={sku.label}
               onClick={(e) => { stop(e); setSelectedSku(sku); }}
               className={`flex flex-col px-3 py-2 rounded-xl border-2 transition-all ${
-                selectedSku.label === sku.label
+                selectedSku?.label === sku.label
                   ? 'border-amber bg-amber/15'
                   : `${border} hover:border-cream/40`
               }`}
@@ -111,6 +120,7 @@ function QuickAdd({ product, light = false }: { product: Product; light?: boolea
 // Featured card — wide, image-dominant (first product)
 function FeaturedCard({ product }: { product: (typeof products)[0] }) {
   const ref = useReveal();
+  const hasImage = !!product.heroImage;
   return (
     <div ref={ref} className="reveal md:col-span-2">
       <TransitionLink href={`/products/${product.slug}`} className="block absolute inset-0">
@@ -118,7 +128,8 @@ function FeaturedCard({ product }: { product: (typeof products)[0] }) {
           className="group relative rounded-3xl overflow-hidden cursor-pointer"
           style={{ minHeight: '520px' }}
         >
-          {/* Full-bleed image */}
+          {/* Full-bleed image or placeholder */}
+          {hasImage ? (
             <Image
               src={product.heroImage.split('?')[0]}
               alt={product.name}
@@ -126,6 +137,9 @@ function FeaturedCard({ product }: { product: (typeof products)[0] }) {
               className="object-cover transition-transform duration-700 group-hover:scale-105"
               sizes="(min-width: 1024px) 66vw, 100vw"
             />
+          ) : (
+            <div className="absolute inset-0" style={{ background: product.color }} />
+          )}
           {/* Gradient overlay */}
           <div
             className="absolute inset-0 pointer-events-none"
@@ -141,21 +155,41 @@ function FeaturedCard({ product }: { product: (typeof products)[0] }) {
               >
               {product.tagline}
             </span>
-            <TransitionLink href={`/products/${product.slug}`} className="block">
+            <div>
               <h3
-                className="text-cream leading-[0.9] mb-3 hover:opacity-80 transition-opacity"
+                className="text-cream leading-[0.9] mb-3"
                 style={{ fontFamily: 'var(--font-anton)', fontSize: 'clamp(2.4rem, 5vw, 4rem)' }}
-                >
+              >
                 {product.name}
               </h3>
-            </TransitionLink>
+            </div>
             <p
               className="text-cream/70 text-sm leading-relaxed max-w-md mb-5"
               style={{ fontFamily: 'var(--font-dm-sans)' }}
-              >
+            >
               {product.description}
             </p>
-            <QuickAdd product={product} />
+            {product.outOfStock ? (
+              <span
+                className="inline-block self-start text-[11px] tracking-[0.25em] uppercase font-black px-4 py-2 rounded-full"
+                style={{ fontFamily: 'var(--font-syne)', background: 'rgba(255,255,255,0.15)', color: '#fafaf7' }}
+              >
+                Out of Stock
+              </span>
+            ) : (
+              <>
+                {typeof product.stock === 'number' && product.stock <= 10 && product.stock > 0 && (
+                  <span
+                    className="inline-flex items-center gap-1.5 self-start text-[10px] tracking-[0.2em] uppercase font-black px-3 py-1.5 rounded-full mb-3"
+                    style={{ fontFamily: 'var(--font-syne)', background: '#dc2626', color: '#fff' }}
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-white/80 animate-pulse" />
+                    Only {product.stock} left
+                  </span>
+                )}
+                <QuickAdd product={product} />
+              </>
+            )}
           </div>
         </div>
       </TransitionLink>
@@ -167,6 +201,7 @@ function FeaturedCard({ product }: { product: (typeof products)[0] }) {
 function ProductCard({ product, index, wide, tall }: { product: (typeof products)[0]; index: number; wide?: boolean; tall?: boolean }) {
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const ref = useReveal(`reveal-delay-${(index % 3) + 1}`);
+  const hasImage = !!product.heroImage;
   return (
     <div ref={ref} className={`reveal${wide ? ' md:col-span-2' : ''} flex flex-col`}>
       <div
@@ -175,19 +210,25 @@ function ProductCard({ product, index, wide, tall }: { product: (typeof products
       >
       {/* Bold image — top 55% */}
       <TransitionLink href={`/products/${product.slug}`} className="block relative overflow-hidden" style={{ height: '55%', minHeight: '260px' }}>
-        <Image
-          src={product.heroImage.split('?')[0]}
-          alt={product.name}
-          fill
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
-          style={{ transform: 'scale(1.02)' }}
-          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-        />
-        {/* Bottom fade into card color */}
-        <div
-          className="absolute bottom-0 left-0 right-0 h-24"
-          style={{ background: `linear-gradient(to top, ${product.color}, transparent)` }}
-        />
+        {hasImage ? (
+          <>
+            <Image
+              src={product.heroImage.split('?')[0]}
+              alt={product.name}
+              fill
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
+              style={{ transform: 'scale(1.02)' }}
+              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+            />
+            {/* Bottom fade into card color */}
+            <div
+              className="absolute bottom-0 left-0 right-0 h-24"
+              style={{ background: `linear-gradient(to top, ${product.color}, transparent)` }}
+            />
+          </>
+        ) : (
+          <div className="absolute inset-0" style={{ background: product.color }} />
+        )}
         {/* Tagline chip — top left */}
         <span
           className="absolute top-4 left-4 text-[9px] tracking-[0.28em] uppercase font-black px-3 py-1.5 rounded-full"
@@ -213,7 +254,27 @@ function ProductCard({ product, index, wide, tall }: { product: (typeof products
         >
           {product.description}
         </p>
-        <QuickAdd product={product} />
+        {product.outOfStock ? (
+          <span
+            className="inline-block self-start text-[11px] tracking-[0.25em] uppercase font-black px-4 py-2 rounded-full"
+            style={{ fontFamily: 'var(--font-syne)', background: 'rgba(255,255,255,0.15)', color: '#fafaf7' }}
+          >
+            Out of Stock
+          </span>
+        ) : (
+          <>
+            {typeof product.stock === 'number' && product.stock <= 10 && product.stock > 0 && (
+              <span
+                className="inline-flex items-center gap-1.5 self-start text-[10px] tracking-[0.2em] uppercase font-black px-3 py-1.5 rounded-full mb-3"
+                style={{ fontFamily: 'var(--font-syne)', background: '#dc2626', color: '#fff' }}
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-white/80 animate-pulse" />
+                Only {product.stock} left
+              </span>
+            )}
+            <QuickAdd product={product} />
+          </>
+        )}
       </div>
       </div>
     </div>
@@ -221,10 +282,17 @@ function ProductCard({ product, index, wide, tall }: { product: (typeof products
 }
 
 
-export default function ProductsSection({ products: productsProp }: { products?: Product[] }) {
+export default function ProductsSection() {
+  const storeProducts = useProductStore((s) => s.products);
   const subRef = useReveal('reveal-delay-2');
+  const [mounted, setMounted] = useState(false);
 
-  const [featured, ...rest] = productsProp ?? products;
+  useEffect(() => { setMounted(true); }, []);
+
+  // Use store data only after mount to avoid SSR/hydration mismatch.
+  // Server + initial client render both use the static fallback (no images).
+  const productList = (mounted && storeProducts.length) ? storeProducts : products;
+  const [featured, ...rest] = productList;
 
   return (
     <section id="products" className="py-28 md:py-36 bg-cream relative overflow-hidden">

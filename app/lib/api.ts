@@ -19,9 +19,18 @@ export type BackendProduct = {
   id: string;
   slug: string;
   name: string;
+  tagline: string;
+  description: string;
+  long_description: string;
+  highlights: string[];
+  nutrition_note: string;
   pricing: { label: string; price: number }[];
+  color: string;
+  accent: string;
   image: string;
   hero_image: string;
+  stock: number;
+  is_active: boolean;
 };
 
 export type CreateOrderPayload = {

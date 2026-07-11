@@ -10,18 +10,45 @@ import type { Product, Sku } from '../lib/products';
 export default function AddToCart({ product }: { product: Product }) {
   const { addItem } = useCart();
   const router = useRouter();
-  const [selectedSku, setSelectedSku] = useState<Sku>(product.pricing[0]);
+  const [selectedSku, setSelectedSku] = useState<Sku | null>(product.pricing[0] ?? null);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
   function handleAdd() {
+    if (!selectedSku) return;
     addItem(product, selectedSku, quantity);
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
   }
 
+  if (product.outOfStock || !product.pricing.length) {
+    return (
+      <div className="flex flex-col gap-4 mt-8">
+        <span
+          className="inline-block self-start text-[13px] tracking-[0.25em] uppercase font-black px-5 py-2.5 rounded-full"
+          style={{ fontFamily: 'var(--font-syne)', background: 'rgba(255,255,255,0.15)', color: '#fafaf7' }}
+        >
+          Out of Stock
+        </span>
+        <p className="text-cream/40 text-sm" style={{ fontFamily: 'var(--font-dm-sans)' }}>
+          This product is currently unavailable. Check back soon.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col gap-6 mt-8">
+      {/* Low stock warning */}
+      {typeof product.stock === 'number' && product.stock <= 10 && product.stock > 0 && (
+        <span
+          className="inline-flex items-center gap-2 self-start text-[11px] tracking-[0.2em] uppercase font-black px-4 py-2 rounded-full"
+          style={{ fontFamily: 'var(--font-syne)', background: '#dc2626', color: '#fff' }}
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-white/80 animate-pulse" />
+          Only {product.stock} left
+        </span>
+      )}
       {/* SKU selector */}
       {product.pricing.length > 1 && (
         <div>
@@ -34,7 +61,7 @@ export default function AddToCart({ product }: { product: Product }) {
                 key={sku.label}
                 onClick={() => setSelectedSku(sku)}
                 className={`flex flex-col px-6 py-3 rounded-2xl border-2 transition-all ${
-                  selectedSku.label === sku.label
+                  selectedSku?.label === sku.label
                     ? 'border-amber bg-amber/10'
                     : 'border-cream/20 hover:border-cream/40'
                 }`}

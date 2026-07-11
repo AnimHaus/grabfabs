@@ -6,7 +6,6 @@ import ProductsSection from './components/ProductsSection';
 import ValuesSection from './components/ValuesSection';
 import AwakynnSection from './components/AwakynnSection';
 import CTASection from './components/CTASection';
-import { fetchProductsWithImages } from './lib/products';
 
 const SITE_URL = 'https://grabfabs.in';
 
@@ -53,12 +52,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function Home() {
-  const productList = await fetchProductsWithImages();
+export default function Home() {
   return (
     <main>
       <Hero />
-      <ProductsSection products={productList} />
+      <ProductsSection />
       <MarqueeStrip variant="dark" />
       <AboutSection />
       <MarqueeStrip variant="light" />
