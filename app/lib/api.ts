@@ -57,6 +57,7 @@ export type CreateOrderPayload = {
 
 export type OrderResponse = {
   id: string;
+  razorpay_order_id: string | null;
   total: number;
   subtotal: number;
   shipping_fee: number;
@@ -75,6 +76,40 @@ export type VerifyPaymentPayload = {
   razorpay_order_id: string;
   razorpay_payment_id: string;
   razorpay_signature: string;
+};
+
+export type OrderTrackItem = {
+  product_id: string;
+  slug: string;
+  name: string;
+  sku_label: string;
+  quantity: number;
+  unit_price: number;
+};
+
+export type OrderTrackResponse = {
+  id: string;
+  razorpay_order_id: string | null;
+  items: OrderTrackItem[];
+  subtotal: number;
+  shipping_fee: number;
+  total: number;
+  status: 'pending' | 'confirmed' | 'shipped' | 'delivered' | 'cancelled';
+  payment_status: 'unpaid' | 'paid' | 'refunded';
+  shipping_address: {
+    full_name: string;
+    phone: string;
+    line1: string;
+    line2?: string;
+    city: string;
+    state: string;
+    pincode: string;
+    country?: string;
+  };
+  notes: string;
+  created_at: string;
+  updated_at: string;
+  masked_email: string | null;
 };
 
 export const api = {
@@ -97,5 +132,14 @@ export const api = {
     apiFetch<OrderResponse>(`/orders/${orderId}/verify-payment`, {
       method: 'POST',
       body: JSON.stringify(payload),
+    }),
+
+  trackOrderById: (orderId: string) =>
+    apiFetch<OrderTrackResponse>(`/orders/track/${orderId}`),
+
+  trackOrdersByEmail: (email: string) =>
+    apiFetch<OrderTrackResponse[]>('/orders/track/by-email', {
+      method: 'POST',
+      body: JSON.stringify({ email }),
     }),
 };

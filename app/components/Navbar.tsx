@@ -36,6 +36,13 @@ export default function Navbar() {
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-5">
+          <TransitionLink
+            href="/orders/track"
+            className="text-dark/60 hover:text-green transition-colors text-xs font-bold tracking-widest uppercase"
+            style={{ fontFamily: 'var(--font-syne)' }}
+          >
+            Track Order
+          </TransitionLink>
           {/* Cart icon */}
           <TransitionLink
             href="/cart"

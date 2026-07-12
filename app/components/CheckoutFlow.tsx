@@ -142,17 +142,37 @@ export default function CheckoutFlow() {
             Payment received. Your order is confirmed!
           </p>
           {placedOrder && (
-            <p className="text-dark/40 text-sm mb-8" style={{ fontFamily: 'var(--font-dm-sans)' }}>
-              Order total: <strong className="text-dark">₹{placedOrder.total}</strong>
-            </p>
+            <>
+              <div className="bg-green/5 border border-green/15 rounded-2xl p-5 mb-6 mt-4">
+                <p className="text-xs tracking-widest uppercase text-dark/40 mb-1" style={{ fontFamily: 'var(--font-syne)' }}>Order Number</p>
+                <p className="text-dark font-black text-lg tracking-wide break-all" style={{ fontFamily: 'var(--font-syne)' }}>
+                  {placedOrder.razorpay_order_id ?? placedOrder.id}
+                </p>
+                <p className="text-dark/40 text-xs mt-2" style={{ fontFamily: 'var(--font-dm-sans)' }}>
+                  Save this to track your order
+                </p>
+              </div>
+              <p className="text-dark/40 text-sm mb-6" style={{ fontFamily: 'var(--font-dm-sans)' }}>
+                Order total: <strong className="text-dark">₹{placedOrder.total}</strong>
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <Link
+                  href={`/orders/${placedOrder.razorpay_order_id ?? placedOrder.id}`}
+                  className="bg-green text-cream font-bold tracking-widest uppercase text-sm px-8 py-4 rounded-full hover:bg-green-mid transition-colors inline-block"
+                  style={{ fontFamily: 'var(--font-syne)' }}
+                >
+                  Track Order →
+                </Link>
+                <Link
+                  href="/products"
+                  className="border border-green text-green font-bold tracking-widest uppercase text-sm px-8 py-4 rounded-full hover:bg-green/5 transition-colors inline-block"
+                  style={{ fontFamily: 'var(--font-syne)' }}
+                >
+                  Continue Shopping
+                </Link>
+              </div>
+            </>
           )}
-          <Link
-            href="/products"
-            className="bg-green text-cream font-heading font-bold tracking-widest uppercase text-sm px-8 py-4 rounded-full hover:bg-green-mid transition-colors inline-block"
-            style={{ fontFamily: 'var(--font-syne)' }}
-          >
-            Continue Shopping
-          </Link>
         </div>
       </div>
     );
