@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { products } from '../lib/products';
-import TransitionLink from '../components/TransitionLink';
 import ProductsPageContent from './ProductsPageContent';
 
 const SITE_URL = 'https://grabfabs.in';

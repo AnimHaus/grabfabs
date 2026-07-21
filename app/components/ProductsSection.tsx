@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCartShopping, faPlus, faMinus, faCheck } from '@fortawesome/free-solid-svg-icons';
+import { faCartShopping, faPlus, faMinus } from '@fortawesome/free-solid-svg-icons';
 import TransitionLink from './TransitionLink';
 import { products } from '../lib/products';
 import { useProductStore } from '../lib/productStore';
@@ -14,10 +14,8 @@ import ScrollFlipSticker from './ScrollFlipSticker';
 import type { Product, Sku } from '../lib/products';
 
 function QuickAdd({ product, light = false }: { product: Product; light?: boolean }) {
-  const { addItem } = useCart();
+  const { items, addItem, updateQuantity, removeItem } = useCart();
   const [selectedSku, setSelectedSku] = useState<Sku | null>(product.pricing[0] ?? null);
-  const [qty, setQty] = useState(1);
-  const [added, setAdded] = useState(false);
 
   // Sync selectedSku when pricing loads from the store after mount
   useEffect(() => {
@@ -25,6 +23,11 @@ function QuickAdd({ product, light = false }: { product: Product; light?: boolea
       setSelectedSku(product.pricing[0]);
     }
   }, [product.pricing, selectedSku]);
+
+  const cartItem = selectedSku
+    ? items.find((i) => i.product.id === product.id && i.sku.label === selectedSku.label)
+    : undefined;
+  const qty = cartItem?.quantity ?? 0;
 
   function stop(e: React.MouseEvent) {
     e.preventDefault();
@@ -34,9 +37,23 @@ function QuickAdd({ product, light = false }: { product: Product; light?: boolea
   function handleAdd(e: React.MouseEvent) {
     stop(e);
     if (!selectedSku) return;
-    addItem(product, selectedSku, qty);
-    setAdded(true);
-    setTimeout(() => setAdded(false), 2000);
+    addItem(product, selectedSku, 1);
+  }
+
+  function handleIncrease(e: React.MouseEvent) {
+    stop(e);
+    if (!selectedSku) return;
+    updateQuantity(product.id, selectedSku.label, qty + 1);
+  }
+
+  function handleDecrease(e: React.MouseEvent) {
+    stop(e);
+    if (!selectedSku) return;
+    if (qty <= 1) {
+      removeItem(product.id, selectedSku.label);
+    } else {
+      updateQuantity(product.id, selectedSku.label, qty - 1);
+    }
   }
 
   const border = light ? 'border-cream/20' : 'border-cream/20';
@@ -80,11 +97,20 @@ function QuickAdd({ product, light = false }: { product: Product; light?: boolea
         </div>
       )}
 
-      {/* Qty + Add to Cart */}
-      <div className="flex items-center gap-2">
-        <div className={`flex items-center gap-2 border ${border} rounded-full px-3 py-2`}>
+      {/* Add to Cart button or quantity counter */}
+      {qty === 0 ? (
+        <button
+          onClick={handleAdd}
+          className="flex items-center cursor-pointer justify-center gap-2 font-bold tracking-widest uppercase text-[10px] px-4 py-2.5 rounded-full transition-all duration-300 bg-cream text-green hover:bg-cream/90 hover:scale-102"
+          style={{ fontFamily: 'var(--font-syne)' }}
+        >
+          <FontAwesomeIcon icon={faCartShopping} className="w-3 h-3" />
+          Add to Cart
+        </button>
+      ) : (
+        <div className={`flex items-center gap-2 border ${border} rounded-full px-3 py-2 self-start`}>
           <button
-            onClick={(e) => { stop(e); setQty((q) => Math.max(1, q - 1)); }}
+            onClick={handleDecrease}
             className={`${text}/60 hover:${text} transition-colors cursor-pointer w-4 h-4 flex items-center justify-center`}
           >
             <FontAwesomeIcon icon={faMinus} className="w-2 h-2" />
@@ -93,26 +119,13 @@ function QuickAdd({ product, light = false }: { product: Product; light?: boolea
             {qty}
           </span>
           <button
-            onClick={(e) => { stop(e); setQty((q) => q + 1); }}
+            onClick={handleIncrease}
             className={`${text}/60 hover:${text} transition-colors cursor-pointer w-4 h-4 flex items-center justify-center`}
           >
             <FontAwesomeIcon icon={faPlus} className="w-2 h-2" />
           </button>
         </div>
-
-        <button
-          onClick={handleAdd}
-          className={`flex-1 flex items-center cursor-pointer justify-center gap-2 font-bold tracking-widest uppercase text-[10px] px-4 py-2.5 rounded-full transition-all duration-300 ${
-            added
-              ? 'bg-amber text-cream'
-              : 'bg-cream text-green hover:bg-cream/90 hover:scale-102'
-          }`}
-          style={{ fontFamily: 'var(--font-syne)' }}
-        >
-          <FontAwesomeIcon icon={added ? faCheck : faCartShopping} className="w-3 h-3" />
-          {added ? 'Added!' : 'Add to Cart'}
-        </button>
-      </div>
+      )}
     </div>
   );
 }
@@ -122,8 +135,8 @@ function FeaturedCard({ product }: { product: (typeof products)[0] }) {
   const ref = useReveal();
   const hasImage = !!product.heroImage;
   return (
-    <div ref={ref} className="reveal md:col-span-2">
-      <TransitionLink href={`/products/${product.slug}`} className="block absolute inset-0">
+    <div ref={ref} className="reveal flex flex-col md:col-span-2">
+      <TransitionLink href={`/products/${product.slug}`} className="block ">
         <div
           className="group relative rounded-3xl overflow-hidden cursor-pointer"
           style={{ minHeight: '520px' }}

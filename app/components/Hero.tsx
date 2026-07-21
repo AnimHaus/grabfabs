@@ -155,7 +155,7 @@ export default function Hero() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.7 }}
-        className="absolute bottom-35 sm:bottom-10 left-0 right-0 px-8 md:px-12 z-30 flex flex-col md:flex-row md:items-end md:justify-between gap-3"
+        className="absolute bottom-45 sm:bottom-10 left-0 right-0 px-8 md:px-12 z-30 flex flex-col md:flex-row md:items-end md:justify-between gap-3"
       >
         {/* Left descriptor — hidden on mobile */}
         <p
