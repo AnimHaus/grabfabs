@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { products, getProductBySlug } from '../../lib/products';
+import { products, getProductBySlug, fetchProductsWithImages } from '../../lib/products';
 import ProductDetailContent from './ProductDetailContent';
 
 const SITE_URL = 'https://grabfabs.com';
@@ -61,66 +61,82 @@ export default async function ProductDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+
+  // Use live data so JSON-LD has real images and pricing from the backend
+  const allProducts = await fetchProductsWithImages();
+  const product = allProducts.find((p) => p.slug === slug) ?? getProductBySlug(slug);
+
   const url = `${SITE_URL}/products/${slug}`;
 
-  const jsonLd = product
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_URL}/products` },
+      { '@type': 'ListItem', position: 3, name: product?.name ?? slug, item: url },
+    ],
+  };
+
+  const productLd = product
     ? {
         '@context': 'https://schema.org',
-        '@graph': [
-          {
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-              { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_URL}/products` },
-              { '@type': 'ListItem', position: 3, name: product.name, item: url },
-            ],
-          },
-          {
-            '@type': 'Product',
-            '@id': `${url}/#product`,
-            name: product.name,
-            description: product.longDescription || product.description,
-            url,
-            image: product.heroImage || `${SITE_URL}/og.png`,
-            brand: {
-              '@type': 'Brand',
-              name: 'Grabfabs',
-              url: SITE_URL,
-            },
-            sku: product.slug,
-            offers: product.pricing.length > 0
-              ? product.pricing.map((sku) => ({
-                  '@type': 'Offer',
-                  name: sku.label,
-                  price: sku.price,
-                  priceCurrency: 'INR',
-                  availability: product.outOfStock
-                    ? 'https://schema.org/OutOfStock'
-                    : 'https://schema.org/InStock',
-                  url,
-                  seller: { '@type': 'Organization', name: 'Grabfabs', url: SITE_URL },
-                }))
-              : {
-                  '@type': 'Offer',
-                  priceCurrency: 'INR',
-                  availability: product.outOfStock
-                    ? 'https://schema.org/OutOfStock'
-                    : 'https://schema.org/InStock',
-                  url,
-                  seller: { '@type': 'Organization', name: 'Grabfabs', url: SITE_URL },
-                },
-          },
-        ],
+        '@type': 'Product',
+        name: product.name,
+        image: [product.heroImage, product.image].filter(Boolean).length > 0
+          ? [product.heroImage, product.image].filter(Boolean)
+          : [`${SITE_URL}/og.png`],
+        description: product.longDescription || product.description,
+        sku: product.slug,
+        brand: {
+          '@type': 'Brand',
+          name: 'Grabfabs',
+        },
+        offers: product.pricing.length > 1
+          ? product.pricing.map((sku) => ({
+              '@type': 'Offer',
+              name: sku.label,
+              url,
+              priceCurrency: 'INR',
+              price: String(sku.price),
+              availability: product.outOfStock
+                ? 'https://schema.org/OutOfStock'
+                : 'https://schema.org/InStock',
+              itemCondition: 'https://schema.org/NewCondition',
+            }))
+          : product.pricing.length === 1
+            ? {
+                '@type': 'Offer',
+                url,
+                priceCurrency: 'INR',
+                price: String(product.pricing[0].price),
+                availability: product.outOfStock
+                  ? 'https://schema.org/OutOfStock'
+                  : 'https://schema.org/InStock',
+                itemCondition: 'https://schema.org/NewCondition',
+              }
+            : {
+                '@type': 'Offer',
+                url,
+                priceCurrency: 'INR',
+                availability: product.outOfStock
+                  ? 'https://schema.org/OutOfStock'
+                  : 'https://schema.org/InStock',
+                itemCondition: 'https://schema.org/NewCondition',
+              },
       }
     : null;
 
   return (
     <main className="bg-cream min-h-screen">
-      {jsonLd && (
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
+      {productLd && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd) }}
         />
       )}
       <ProductDetailContent slug={slug} />
