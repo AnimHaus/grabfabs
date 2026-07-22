@@ -42,13 +42,13 @@ export const metadata: Metadata = {
     title: 'Grabfabs — Feel Good, On the Go Foods',
     description: 'Smart nutrition without the junk. Muesli, peanut butter, energy bites, gluten-free bread and makhana — for busy, health-conscious hustlers.',
     url: SITE_URL,
-    images: [{ url: `${SITE_URL}/og.jpg`, width: 1200, height: 630, alt: 'Grabfabs – Feel Good, On the Go Foods' }],
+    images: [{ url: `${SITE_URL}/og.png`, width: 1200, height: 630, alt: 'Grabfabs – Feel Good, On the Go Foods' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Grabfabs — Feel Good, On the Go Foods',
     description: 'Smart nutrition without the junk — muesli, peanut butter, energy bites, gluten-free bread and makhana.',
-    images: [`${SITE_URL}/og.jpg`],
+    images: [`${SITE_URL}/og.png`],
   },
 };
 

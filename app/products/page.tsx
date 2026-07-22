@@ -27,13 +27,13 @@ export const metadata: Metadata = {
     title: 'Shop Feel Good Foods – Grabfabs',
     description: 'Premium muesli, natural peanut butter, energy bites, gluten-free bread and makhana. Clean ingredients — no junk.',
     url: `${SITE_URL}/products`,
-    images: [{ url: `${SITE_URL}/og.jpg`, width: 1200, height: 630, alt: 'Grabfabs Products' }],
+    images: [{ url: `${SITE_URL}/og.png`, width: 1200, height: 630, alt: 'Grabfabs Products' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Shop Feel Good Foods – Grabfabs',
     description: 'Clean muesli, peanut butter, energy bites, gluten-free bread and makhana. No junk.',
-    images: [`${SITE_URL}/og.jpg`],
+    images: [`${SITE_URL}/og.png`],
   },
 };
 

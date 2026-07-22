@@ -28,7 +28,7 @@ const dmSans = DM_Sans({
 });
 
 const SITE_URL = "https://grabfabs.com";
-const OG_IMAGE = `${SITE_URL}/og.jpg`;
+const OG_IMAGE = `${SITE_URL}/og.png`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

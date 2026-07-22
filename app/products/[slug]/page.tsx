@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const product = getProductBySlug(slug);
   if (!product) return {};
   const url = `${SITE_URL}/products/${slug}`;
-  const ogImage = `${SITE_URL}/og.jpg`;
+  const ogImage = `${SITE_URL}/og.png`;
   return {
     title: `${product.name} — Feel Good Food | Grabfabs`,
     description: product.description,
@@ -82,7 +82,7 @@ export default async function ProductDetailPage({
             name: product.name,
             description: product.longDescription || product.description,
             url,
-            image: product.heroImage || `${SITE_URL}/og.jpg`,
+            image: product.heroImage || `${SITE_URL}/og.png`,
             brand: {
               '@type': 'Brand',
               name: 'Grabfabs',
