@@ -27,7 +27,7 @@ const dmSans = DM_Sans({
   weight: ["300", "400", "500", "600"],
 });
 
-const SITE_URL = "https://grabfabs.in";
+const SITE_URL = "https://grabfabs.com";
 const OG_IMAGE = `${SITE_URL}/og.jpg`;
 
 export const metadata: Metadata = {
@@ -74,6 +74,7 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
+      "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
     },
@@ -90,6 +91,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: "@grabfabs",
+    creator: "@grabfabs",
     title: "Grabfabs — Feel Good, On the Go Foods",
     description:
       "Smart nutrition without the junk — muesli, peanut butter, energy bites, gluten-free bread and makhana.",
@@ -122,8 +125,8 @@ const jsonLd = {
         caption: "Grabfabs",
       },
       sameAs: [
-        "https://instagram.com/awakynn.yoga",
-        "https://www.youtube.com/@awakynn.yogaofficial",
+        "https://instagram.com/grabfabs",
+        "https://www.youtube.com/@grabfabs",
       ],
       contactPoint: [
         {
@@ -218,8 +221,8 @@ const jsonLd = {
         ],
       },
       sameAs: [
-        "https://instagram.com/awakynn.yoga",
-        "https://www.youtube.com/@awakynn.yogaofficial",
+        "https://instagram.com/grabfabs",
+        "https://www.youtube.com/@grabfabs",
       ],
     },
   ],

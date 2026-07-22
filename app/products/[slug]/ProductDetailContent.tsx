@@ -7,7 +7,7 @@ import { useProductStore } from '../../lib/productStore';
 import AddToCart from '../../components/AddToCart';
 import TransitionLink from '../../components/TransitionLink';
 
-const SITE_URL = 'https://grabfabs.in';
+const SITE_URL = 'https://grabfabs.com';
 
 export default function ProductDetailContent({ slug }: { slug: string }) {
   const storeProducts = useProductStore((s) => s.products);

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const SITE_URL = "https://grabfabs.in";
+const SITE_URL = "https://grabfabs.com";
 
 const productSlugs = [
   "muesli",

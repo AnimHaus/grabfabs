@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { products } from '../lib/products';
 import ProductsPageContent from './ProductsPageContent';
 
-const SITE_URL = 'https://grabfabs.in';
+const SITE_URL = 'https://grabfabs.com';
 
 export const metadata: Metadata = {
   title: 'Shop Feel Good Foods',

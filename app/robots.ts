@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/checkout", "/cart", "/api/", "/_next/"],
       },
     ],
-    sitemap: "https://grabfabs.in/sitemap.xml",
-    host: "https://grabfabs.in",
+    sitemap: "https://grabfabs.com/sitemap.xml",
+    host: "https://grabfabs.com",
   };
 }
