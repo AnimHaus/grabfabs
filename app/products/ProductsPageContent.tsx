@@ -73,7 +73,7 @@ export default function ProductsPageContent() {
             >
               <span
                 className="inline-block text-[10px] tracking-[0.3em] uppercase font-black px-3 py-1.5 rounded-full mb-8 self-start"
-                style={{ fontFamily: 'var(--font-syne)', background: product.accent, color: '#fafaf7' }}
+                style={{ fontFamily: 'var(--font-syne)', fontWeight: 700, background: product.accent, color: '#fafaf7' }}
               >
                 {product.tagline}
               </span>
@@ -99,7 +99,7 @@ export default function ProductsPageContent() {
                   <li
                     key={h}
                     className="text-[11px] tracking-widest uppercase font-bold px-3 py-1 rounded-full border border-cream/20 text-cream/80"
-                    style={{ fontFamily: 'var(--font-syne)' }}
+                    style={{ fontFamily: 'var(--font-syne)', fontWeight: 700 }}
                   >
                     {h}
                   </li>
@@ -109,7 +109,7 @@ export default function ProductsPageContent() {
               {product.outOfStock ? (
                 <span
                   className="inline-block self-start text-[11px] tracking-[0.25em] uppercase font-black px-4 py-2 rounded-full"
-                  style={{ fontFamily: 'var(--font-syne)', background: 'rgba(255,255,255,0.15)', color: '#fafaf7' }}
+                  style={{ fontFamily: 'var(--font-syne)', fontWeight: 700, background: 'rgba(255,255,255,0.15)', color: '#fafaf7' }}
                 >
                   Out of Stock
                 </span>
@@ -118,7 +118,7 @@ export default function ProductsPageContent() {
                   {typeof product.stock === 'number' && product.stock <= 10 && product.stock > 0 && (
                     <span
                       className="inline-flex items-center gap-1.5 self-start text-[10px] tracking-[0.2em] uppercase font-black px-3 py-1.5 rounded-full mb-4"
-                      style={{ fontFamily: 'var(--font-syne)', background: '#dc2626', color: '#fff' }}
+                      style={{ fontFamily: 'var(--font-syne)', fontWeight: 700, background: '#dc2626', color: '#fff' }}
                     >
                       <span className="w-1.5 h-1.5 rounded-full bg-white/80 animate-pulse" />
                       Only {product.stock} left
@@ -131,7 +131,7 @@ export default function ProductsPageContent() {
               <TransitionLink
                 href={`/products/${product.slug}`}
                 className="inline-flex items-center gap-2 text-cream/50 hover:text-cream text-xs tracking-[0.2em] uppercase font-bold mt-6 transition-colors group/link"
-                style={{ fontFamily: 'var(--font-syne)' }}
+                style={{ fontFamily: 'var(--font-syne)', fontWeight: 700 }}
               >
                 View Full Details
                 <svg className="w-3.5 h-3.5 transition-transform duration-300 group-hover/link:translate-x-1" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">

@@ -52,7 +52,7 @@ export default function CTASection() {
         <div className="relative z-10 px-10 md:px-20 py-20 md:py-28 text-center">
           <p
             className="text-amber font-heading font-bold tracking-[0.25em] text-xs uppercase mb-6"
-            style={{ fontFamily: 'var(--font-syne)' }}
+            style={{ fontFamily: 'var(--font-syne)', fontWeight: 700 }}
           >
             Ready to Grab?
           </p>
@@ -81,14 +81,14 @@ export default function CTASection() {
             <Link
               href="/products"
               className="inline-block bg-cream text-green font-heading font-black tracking-[0.15em] uppercase text-sm px-10 py-4 rounded-full hover:bg-amber-light hover:text-cream transition-all duration-300 hover:scale-105"
-              style={{ fontFamily: 'var(--font-syne)' }}
+              style={{ fontFamily: 'var(--font-syne)', fontWeight: 700 }}
             >
               Shop Products
             </Link>
             <a
               href="#about"
               className="inline-block border-2 border-cream/30 text-cream font-heading font-semibold tracking-[0.1em] uppercase text-sm px-10 py-4 rounded-full hover:border-cream/60 transition-all duration-300"
-              style={{ fontFamily: 'var(--font-syne)' }}
+              style={{ fontFamily: 'var(--font-syne)', fontWeight: 700 }}
             >
               Our Story
             </a>
@@ -110,7 +110,7 @@ export default function CTASection() {
                 </p>
                 <p
                   className="text-cream/50 text-xs tracking-widest uppercase"
-                  style={{ fontFamily: 'var(--font-syne)' }}
+                  style={{ fontFamily: 'var(--font-syne)', fontWeight: 700 }}
                 >
                   {s.label}
                 </p>

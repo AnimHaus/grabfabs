@@ -166,7 +166,7 @@ export default function AwakynnSection() {
                 </span>
                 <h3
                   className="text-white/90 font-black mb-3 text-lg"
-                  style={{ fontFamily: 'var(--font-syne)' }}
+                  style={{ fontFamily: 'var(--font-syne)', fontWeight: 700 }}
                 >
                   {o.title}
                 </h3>
@@ -188,7 +188,7 @@ export default function AwakynnSection() {
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-3 bg-[#7ecf7e] text-[#051005] font-black tracking-[0.15em] uppercase text-sm px-8 py-4 rounded-full hover:bg-white transition-colors duration-300"
-            style={{ fontFamily: 'var(--font-syne)' }}
+            style={{ fontFamily: 'var(--font-syne)', fontWeight: 700 }}
           >
             Explore Awakynn
             <svg
@@ -204,7 +204,7 @@ export default function AwakynnSection() {
 
           <p
             className="text-white/30 text-xs tracking-widest uppercase"
-            style={{ fontFamily: 'var(--font-syne)' }}
+            style={{ fontFamily: 'var(--font-syne)', fontWeight: 700 }}
           >
             Yoga · Meditation · Ayurveda · Mantra · Clarity
           </p>

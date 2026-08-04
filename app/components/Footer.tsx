@@ -54,7 +54,7 @@ export default function Footer() {
           <div>
             <h4
               className="text-cream font-heading font-black tracking-[0.2em] text-xs uppercase mb-6"
-              style={{ fontFamily: 'var(--font-syne)' }}
+              style={{ fontFamily: 'var(--font-syne)', fontWeight: 700 }}
             >
               Products
             </h4>
@@ -77,7 +77,7 @@ export default function Footer() {
           <div>
             <h4
               className="text-cream font-heading font-black tracking-[0.2em] text-xs uppercase mb-6"
-              style={{ fontFamily: 'var(--font-syne)' }}
+              style={{ fontFamily: 'var(--font-syne)', fontWeight: 700 }}
             >
               Company
             </h4>
@@ -100,13 +100,13 @@ export default function Footer() {
           <div>
             <h4
               className="text-[#7ecf7e] font-heading font-black tracking-[0.2em] text-xs uppercase mb-1"
-              style={{ fontFamily: 'var(--font-syne)' }}
+              style={{ fontFamily: 'var(--font-syne)', fontWeight: 700 }}
             >
               Awakynn
             </h4>
             <p
               className="text-cream/25 text-[10px] tracking-widest uppercase mb-5"
-              style={{ fontFamily: 'var(--font-syne)' }}
+              style={{ fontFamily: 'var(--font-syne)', fontWeight: 700 }}
             >
               Sister Brand
             </p>
@@ -130,7 +130,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-[#7ecf7e] text-xs tracking-widest uppercase font-bold hover:underline underline-offset-4 transition-all"
-              style={{ fontFamily: 'var(--font-syne)' }}
+              style={{ fontFamily: 'var(--font-syne)', fontWeight: 700 }}
             >
               Visit Awakynn
               <svg className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
@@ -143,7 +143,7 @@ export default function Footer() {
           <div>
             <h4
               className="text-cream font-heading font-black tracking-[0.2em] text-xs uppercase mb-6"
-              style={{ fontFamily: 'var(--font-syne)' }}
+              style={{ fontFamily: 'var(--font-syne)', fontWeight: 700 }}
             >
               Connect
             </h4>

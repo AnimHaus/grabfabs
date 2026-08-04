@@ -113,7 +113,7 @@ export default function ProductDetailContent({ slug }: { slug: string }) {
         <div className="absolute bottom-0 left-0 right-0 px-8 pb-12 md:px-16 md:pb-16 max-w-7xl mx-auto">
           <span
             className="inline-block text-[10px] tracking-[0.3em] uppercase font-black px-4 py-1.5 rounded-full mb-6"
-            style={{ fontFamily: 'var(--font-syne)', background: product.accent, color: '#fafaf7' }}
+            style={{ fontFamily: 'var(--font-syne)', fontWeight: 700, background: product.accent, color: '#fafaf7' }}
           >
             {product.tagline}
           </span>
@@ -132,7 +132,7 @@ export default function ProductDetailContent({ slug }: { slug: string }) {
 
           {/* Left: description */}
           <div>
-            <p className="text-amber tracking-[0.25em] text-xs uppercase font-bold mb-6" style={{ fontFamily: 'var(--font-syne)' }}>
+            <p className="text-amber tracking-[0.25em] text-xs uppercase font-bold mb-6" style={{ fontFamily: 'var(--font-syne)', fontWeight: 700 }}>
               About This Product
             </p>
             <p className="text-cream/80 leading-relaxed text-lg mb-8" style={{ fontFamily: 'var(--font-dm-sans)' }}>
@@ -147,7 +147,7 @@ export default function ProductDetailContent({ slug }: { slug: string }) {
           {/* Right: highlights + image */}
           <div className="flex flex-col gap-10">
             <div>
-              <p className="text-amber tracking-[0.25em] text-xs uppercase font-bold mb-6" style={{ fontFamily: 'var(--font-syne)' }}>
+              <p className="text-amber tracking-[0.25em] text-xs uppercase font-bold mb-6" style={{ fontFamily: 'var(--font-syne)', fontWeight: 700 }}>
                 Key Features
               </p>
               <ul className="space-y-4">
@@ -155,11 +155,11 @@ export default function ProductDetailContent({ slug }: { slug: string }) {
                   <li key={h} className="flex items-start gap-4">
                     <span
                       className="flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-black"
-                      style={{ background: product.accent, color: '#fafaf7', fontFamily: 'var(--font-syne)' }}
+                      style={{ background: product.accent, color: '#fafaf7', fontFamily: 'var(--font-syne)', fontWeight: 700 }}
                     >
                       {i + 1}
                     </span>
-                    <span className="text-cream font-semibold tracking-wide text-base leading-relaxed" style={{ fontFamily: 'var(--font-syne)' }}>
+                    <span className="text-cream font-semibold tracking-wide text-base leading-relaxed" style={{ fontFamily: 'var(--font-syne)', fontWeight: 700 }}>
                       {h}
                     </span>
                   </li>
@@ -196,7 +196,7 @@ export default function ProductDetailContent({ slug }: { slug: string }) {
               <path strokeLinecap="round" strokeLinejoin="round" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
             </svg>
             <div>
-              <p className="text-dark/40 text-[10px] tracking-[0.25em] uppercase mb-1" style={{ fontFamily: 'var(--font-syne)' }}>Previous</p>
+              <p className="text-dark/40 text-[10px] tracking-[0.25em] uppercase mb-1" style={{ fontFamily: 'var(--font-syne)', fontWeight: 700 }}>Previous</p>
               <p className="text-dark text-xl font-black" style={{ fontFamily: 'var(--font-anton)' }}>{prevProduct.name}</p>
             </div>
           </TransitionLink>
@@ -206,7 +206,7 @@ export default function ProductDetailContent({ slug }: { slug: string }) {
             className="group flex items-center justify-end gap-6 px-10 py-12 md:px-16 hover:bg-green-light/5 transition-colors"
           >
             <div className="text-right">
-              <p className="text-dark/40 text-[10px] tracking-[0.25em] uppercase mb-1" style={{ fontFamily: 'var(--font-syne)' }}>Next</p>
+              <p className="text-dark/40 text-[10px] tracking-[0.25em] uppercase mb-1" style={{ fontFamily: 'var(--font-syne)', fontWeight: 700 }}>Next</p>
               <p className="text-dark text-xl font-black" style={{ fontFamily: 'var(--font-anton)' }}>{nextProduct.name}</p>
             </div>
             <svg className="w-8 h-8 text-green/40 group-hover:text-green transition-colors flex-shrink-0 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
