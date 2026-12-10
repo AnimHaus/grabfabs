@@ -28,7 +28,7 @@ export default function Footer() {
           <div className="md:col-span-2">
             <div className="mb-6">
               <img
-                src="https://cdn.grabfabs.com/alter_logo.png"
+                src="https://cdn.grabfabs.com/logo.png"
                 alt="Grabfabs"
                 width={250}
                 height={120}
