@@ -88,7 +88,7 @@ export default function AboutSection() {
         src="https://cdn.grabfabs.com/sticker_makhana.png"
         alt="makhana sticker"
         size={240}
-        position={{ top: '3%', right: '42rem' }}
+        position={{ top: '3%', right: '12rem' }}
         rotate={30}
         offset={['start end', 'center 60%']}
         className="hidden md:block"
@@ -106,17 +106,10 @@ export default function AboutSection() {
         GRAB
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      <div className="max-w-7xl mx-auto px-6 md:px-0 relative z-10">
         <div className="grid md:grid-cols-2 gap-16 items-center">
           {/* Left: Big statement */}
           <div>
-            <p
-              ref={subtitleRef}
-              className="reveal text-amber font-heading font-bold tracking-[0.2em] text-xs uppercase mb-6"
-              style={{ fontFamily: 'var(--font-syne)' }}
-            >
-              Our Story
-            </p>
             <h2
               className="font-display text-cream leading-[0.9] mb-8"
               style={{
@@ -156,7 +149,8 @@ export default function AboutSection() {
               style={{ fontFamily: 'var(--font-dm-sans)' }}
             >
               Grabfabs is simply{' '}
-              <strong className="text-amber-light">grab fabulous food on the go.</strong>
+              <strong className="text-amber-light">grab fabulous</strong>
+              {' '}food on the go.
             </p>
             <p
               className="text-cream/70 leading-relaxed"
