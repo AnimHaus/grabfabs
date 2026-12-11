@@ -362,7 +362,7 @@ export default function ProductsSection() {
         <div className="mt-12 text-center">
           <TransitionLink
             href="/products"
-            className="inline-flex items-center gap-3 bg-green text-cream font-black tracking-[0.15em] uppercase text-sm px-10 py-4 rounded-full hover:bg-green-mid transition-colors duration-300 group"
+            className="inline-flex items-center gap-3 bg-logo text-cream font-black tracking-[0.15em] uppercase text-sm px-10 py-4 rounded-full hover:bg-logo-hover transition-colors duration-300 group"
             style={{ fontFamily: 'var(--font-syne)', fontWeight: 700 }}
           >
             View All Products

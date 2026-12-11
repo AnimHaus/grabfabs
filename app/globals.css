@@ -5,6 +5,8 @@
   --brand-green: #0d3314;
   --brand-green-mid: #1a5c28;
   --brand-green-light: #2d8042;
+  --brand-logo: #5b935e;
+  --brand-logo-hover: #4a7d4d;
   --brand-cream: #F7F3EB;
   --brand-cream-dark: #ede8de;
   --brand-amber: #c87c2e;
@@ -19,6 +21,8 @@
   --color-green: var(--brand-green);
   --color-green-mid: var(--brand-green-mid);
   --color-green-light: var(--brand-green-light);
+  --color-logo: var(--brand-logo);
+  --color-logo-hover: var(--brand-logo-hover);
   --color-cream: var(--brand-cream);
   --color-cream-dark: var(--brand-cream-dark);
   --color-amber: var(--brand-amber);

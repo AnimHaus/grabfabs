@@ -158,14 +158,14 @@ export default function CheckoutFlow() {
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Link
                   href={`/orders/${placedOrder.razorpay_order_id ?? placedOrder.id}`}
-                  className="bg-green text-cream font-bold tracking-widest uppercase text-sm px-8 py-4 rounded-full hover:bg-green-mid transition-colors inline-block"
+                  className="bg-logo text-cream font-bold tracking-widest uppercase text-sm px-8 py-4 rounded-full hover:bg-logo-hover transition-colors inline-block"
                   style={{ fontFamily: 'var(--font-syne)' }}
                 >
                   Track Order →
                 </Link>
                 <Link
                   href="/products"
-                  className="border border-green text-green font-bold tracking-widest uppercase text-sm px-8 py-4 rounded-full hover:bg-green/5 transition-colors inline-block"
+                  className="border border-logo text-logo font-bold tracking-widest uppercase text-sm px-8 py-4 rounded-full hover:bg-logo/5 transition-colors inline-block"
                   style={{ fontFamily: 'var(--font-syne)' }}
                 >
                   Continue Shopping
@@ -234,7 +234,7 @@ export default function CheckoutFlow() {
                 </div>
               </fieldset>
 
-              <button type="submit" className="w-full cursor-pointer bg-green text-cream font-heading font-bold tracking-widest uppercase text-sm px-8 py-4 rounded-full hover:bg-green-mid transition-colors" style={{ fontFamily: 'var(--font-syne)' }}>
+              <button type="submit" className="w-full cursor-pointer bg-logo text-cream font-heading font-bold tracking-widest uppercase text-sm px-8 py-4 rounded-full hover:bg-logo-hover transition-colors" style={{ fontFamily: 'var(--font-syne)' }}>
                 Continue to Confirm →
               </button>
             </form>

@@ -18,7 +18,7 @@ export default function CartItems() {
         </p>
         <Link
           href="/products"
-          className="bg-green text-cream font-heading font-bold tracking-widest uppercase text-sm px-8 py-3 rounded-full hover:bg-green-mid transition-colors"
+          className="bg-logo text-cream font-heading font-bold tracking-widest uppercase text-sm px-8 py-3 rounded-full hover:bg-logo-hover transition-colors"
           style={{ fontFamily: 'var(--font-syne)' }}
         >
           Browse Products
@@ -110,7 +110,7 @@ export default function CartItems() {
         </p>
         <Link
           href="/checkout"
-          className="w-full mt-2 bg-green text-cream font-heading font-bold tracking-widest uppercase text-sm px-8 py-4 rounded-full text-center hover:bg-green-mid transition-colors"
+          className="w-full mt-2 bg-logo text-cream font-heading font-bold tracking-widest uppercase text-sm px-8 py-4 rounded-full text-center hover:bg-logo-hover transition-colors"
           style={{ fontFamily: 'var(--font-syne)' }}
         >
           Proceed to Checkout →

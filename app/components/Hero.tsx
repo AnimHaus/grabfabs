@@ -56,7 +56,7 @@ export default function Hero() {
               fontSize: 'clamp(3.5rem, 14vw, 5rem)',
               letterSpacing: '-0.02em',
               lineHeight: 1,
-              WebkitTextStroke: '1.5px #0d3314',
+              WebkitTextStroke: '1.5px var(--brand-green-dark)',
             }}
           >
             {word}
@@ -79,7 +79,7 @@ export default function Hero() {
             fontSize: 'clamp(4.5rem, 18vw, 22rem)',
             letterSpacing: '-0.02em',
             lineHeight: 1.05,
-            WebkitTextStroke: '2px #0d3314',
+            WebkitTextStroke: '2px var(--brand-green-dark)',
           }}
         >
           GRAB
@@ -101,7 +101,7 @@ export default function Hero() {
             fontSize: 'clamp(4.5rem, 18vw, 22rem)',
             letterSpacing: '-0.02em',
             lineHeight: 1.05,
-            WebkitTextStroke: '2px #0d3314',
+            WebkitTextStroke: '2px var(--brand-green-dark)',
           }}
         >
           FABS
@@ -169,7 +169,7 @@ export default function Hero() {
         <div className="flex flex-col items-center md:items-end gap-2">
           <TransitionLink
             href="/products"
-            className="bg-green text-cream font-heading font-bold tracking-[0.15em] uppercase text-sm px-8 py-3 rounded-full hover:bg-green-mid transition-all hover:scale-105 w-full md:w-auto text-center"
+            className="bg-logo text-cream font-heading font-bold tracking-[0.15em] uppercase text-sm px-8 py-3 rounded-full hover:bg-logo-hover transition-all hover:scale-105 w-full md:w-auto text-center"
             style={{ fontFamily: 'var(--font-syne)' }}
           >
             Explore Products

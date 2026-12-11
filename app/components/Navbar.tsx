@@ -13,13 +13,16 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-50 bg-cream py-2"
+      className={`fixed top-0 left-0 right-0 z-50 bg-cream transition-all duration-300 ${
+        scrolled ? 'py-2' : 'py-3'
+      }`}
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
         {/* Logo */}
@@ -28,9 +31,11 @@ export default function Navbar() {
             src="https://cdn.grabfabs.com/logo.png"
             alt="Grabfabs"
             width={160}
-            height={56}
+            height={160}
             priority
-            className="h-14 w-auto object-contain"
+            className={`w-auto object-contain transition-all duration-300 ${
+              scrolled ? 'h-14' : 'h-24 sm:h-32'
+            }`}
           />
           </TransitionLink>
 
@@ -61,7 +66,7 @@ export default function Navbar() {
           </TransitionLink>
           <TransitionLink
             href="/products"
-            className="bg-green text-cream text-sm font-heading font-bold tracking-widest uppercase px-6 py-2.5 rounded-full hover:bg-green-mid transition-colors"
+            className="bg-logo text-cream text-sm font-heading font-bold tracking-widest uppercase px-6 py-2.5 rounded-full hover:bg-logo-hover transition-colors"
             style={{ fontFamily: 'var(--font-syne)' }}
           >
             Grab Now
@@ -83,7 +88,7 @@ export default function Navbar() {
           </TransitionLink>
           <TransitionLink
             href="/products"
-            className="bg-green text-cream text-xs font-heading font-bold tracking-widest uppercase px-5 py-2 rounded-full"
+            className="bg-logo text-cream text-xs font-heading font-bold tracking-widest uppercase px-5 py-2 rounded-full hover:bg-logo-hover transition-colors"
             style={{ fontFamily: 'var(--font-syne)' }}
           >
             Grab Now

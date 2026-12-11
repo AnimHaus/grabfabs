@@ -55,7 +55,7 @@ export default function OrderTrackSearch() {
             onClick={() => { setMode(m); setValue(''); setError(''); setEmailResults(null); }}
             className={`px-5 py-2 rounded-full text-xs font-black tracking-widest uppercase transition-all cursor-pointer ${
               mode === m
-                ? 'bg-green text-cream shadow-sm'
+                ? 'bg-logo text-cream shadow-sm'
                 : 'text-dark/50 hover:text-dark'
             }`}
             style={{ fontFamily: 'var(--font-syne)' }}
@@ -98,7 +98,7 @@ export default function OrderTrackSearch() {
         <button
           type="submit"
           disabled={loading}
-          className="bg-green text-cream font-black tracking-widest uppercase text-sm px-8 py-4 rounded-full hover:bg-green-mid transition-colors disabled:opacity-60 cursor-pointer"
+          className="bg-logo text-cream font-black tracking-widest uppercase text-sm px-8 py-4 rounded-full hover:bg-logo-hover transition-colors disabled:opacity-60 cursor-pointer"
           style={{ fontFamily: 'var(--font-syne)' }}
         >
           {loading ? 'Searching…' : 'Track Order →'}
